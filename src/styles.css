@@ -30,6 +30,8 @@
  */
 
 @theme inline {
+  --font-display: "ZCOOL KuaiLe", "Fredoka", sans-serif;
+  --font-sans: "Fredoka", "ZCOOL KuaiLe", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +75,27 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 1rem;
+  --background: oklch(0.2 0.07 285);
+  --foreground: oklch(0.97 0.02 300);
+  --card: oklch(0.27 0.08 290 / 70%);
+  --card-foreground: oklch(0.97 0.02 300);
+  --popover: oklch(0.27 0.08 290);
+  --popover-foreground: oklch(0.97 0.02 300);
+  --primary: oklch(0.86 0.17 90);
+  --primary-foreground: oklch(0.22 0.06 285);
+  --secondary: oklch(0.7 0.2 350);
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.32 0.07 290);
+  --muted-foreground: oklch(0.78 0.05 300);
+  --accent: oklch(0.78 0.15 200);
+  --accent-foreground: oklch(0.2 0.07 285);
+  --destructive: oklch(0.7 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: oklch(0.86 0.17 90);
+  --rainbow: linear-gradient(90deg, oklch(0.75 0.2 20), oklch(0.85 0.17 80), oklch(0.85 0.2 140), oklch(0.78 0.15 220), oklch(0.72 0.2 300));
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -153,4 +156,28 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer components {
+  .star-bg {
+    background:
+      radial-gradient(circle at 20% 10%, oklch(0.5 0.2 330 / 35%), transparent 40%),
+      radial-gradient(circle at 80% 30%, oklch(0.5 0.18 220 / 35%), transparent 40%),
+      radial-gradient(1px 1px at 30% 60%, var(--foreground), transparent),
+      radial-gradient(1.5px 1.5px at 70% 80%, var(--primary), transparent),
+      radial-gradient(1px 1px at 90% 15%, var(--foreground), transparent),
+      var(--background);
+    font-family: var(--font-sans);
+  }
+  .rainbow-text { background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 8px oklch(0.85 0.17 80 / 40%)); }
+  .glass-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(10px); }
+  .pet-card { background: var(--card); border: 2px solid transparent; border-radius: var(--radius); padding: 0.75rem; text-align: center; background-image: linear-gradient(var(--card), var(--card)), var(--rainbow); background-origin: border-box; background-clip: padding-box, border-box; }
+  .pet-img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: calc(var(--radius) - 4px); background: var(--muted-foreground); margin-bottom: 0.5rem; }
+  .btn-candy { background: var(--rainbow); color: var(--primary-foreground); font-weight: 700; border-radius: 999px; padding: 0.55rem 1rem; transition: transform .1s, opacity .2s; }
+  .btn-candy:active:not(:disabled) { transform: scale(0.95); }
+  .btn-candy:disabled { opacity: 0.35; cursor: not-allowed; }
+  .tab { border-radius: 999px; padding: 0.35rem 1rem; background: var(--muted); color: var(--foreground); font-weight: 600; }
+  .tab-active { background: var(--primary); color: var(--primary-foreground); }
+  .field { width: 100%; border-radius: 0.75rem; background: var(--muted); border: 1px solid var(--input); padding: 0.65rem 0.9rem; color: var(--foreground); outline: none; }
+  .field:focus { border-color: var(--ring); }
 }
