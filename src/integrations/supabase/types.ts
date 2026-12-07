@@ -16,23 +16,29 @@ export type Database = {
     Tables: {
       game_saves: {
         Row: {
+          pen_count: number
           pets: NonNullable<Json>
           points: number
+          shark_bought: number
           shark_total: number
           updated_at: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          pen_count?: number
           pets?: NonNullable<Json>
           points?: number
+          shark_bought?: number
           shark_total?: number
           updated_at?: string
           user_id: string
         }
         Update: {
+          pen_count?: number
           pets?: NonNullable<Json>
           points?: number
+          shark_bought?: number
           shark_total?: number
           updated_at?: string
           user_id?: string
@@ -108,7 +114,17 @@ export type Database = {
           username: string
         }[]
       }
-      save_game: { Args: { _pets: Json; _points: number }; Returns: undefined }
+      save_game:
+        | { Args: { _pets: Json; _points: number }; Returns: undefined }
+        | {
+            Args: {
+              _pen_count: number
+              _pets: Json
+              _points: number
+              _shark_bought: number
+            }
+            Returns: undefined
+          }
     }
     Enums: {
       [_ in never]: never

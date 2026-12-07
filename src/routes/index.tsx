@@ -9,9 +9,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "七彩星光买🐶 - 买宠物赚书洗色分" },
-      { name: "description", content: "买宠物放置小游戏：收集 Billy Shanks 到 Shark Bait，赚书洗色分，冲击排行榜！" },
+      { name: "description", content: "买宠物放置小游戏：修建宠物圈，看宠物走动，收集 Billy Shanks 到 Shark Bait，冲击排行榜！" },
       { property: "og:title", content: "七彩星光买🐶" },
-      { property: "og:description", content: "买宠物放置小游戏，冲击 Shark Bait 排行榜！" },
+      { property: "og:description", content: "修建宠物圈，看宠物在圈里走动，买宠物赚书洗色分！" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
