@@ -29,6 +29,13 @@
       "when": 1796602505970,
       "tag": "0003_validate_individual_pet_counts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796602638873,
+      "tag": "0004_serialize_player_game_saves",
+      "breakpoints": true
     }
   ]
 }
